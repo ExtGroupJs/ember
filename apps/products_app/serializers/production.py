@@ -12,6 +12,21 @@ from apps.products_app.serializers.format import FormatSerializer
 from apps.products_app.serializers.plan import PlanReadSerializer
 
 
+class PlanWithClassificationSerializer(PlanReadSerializer):
+    """Plan serializer that includes classification in the name field."""
+
+    name = serializers.SerializerMethodField()
+
+    def get_name(self, obj):
+        classification_name = obj.product_kind.name if obj.product_kind else ""
+        return (
+            f"{obj.name} ({classification_name})" if classification_name else obj.name
+        )
+
+    class Meta(PlanReadSerializer.Meta):
+        fields = PlanReadSerializer.Meta.fields
+
+
 class ProductionSerializer(BaseModelSerializer):
     default_error_messages = {
         "no_plan_provided": _("No plan provided"),
@@ -56,7 +71,7 @@ class ProductionSerializer(BaseModelSerializer):
 class ProductionReadSerializer(ProductionSerializer):
     product = ProductReadSerializer(read_only=True)
     distribution_format = GroupingPackagingReadSerializer(read_only=True)
-    plan = PlanReadSerializer(read_only=True)
+    plan = PlanWithClassificationSerializer(read_only=True)
     format = FormatSerializer(read_only=True)
 
     class Meta(ProductionSerializer.Meta):

@@ -73,11 +73,10 @@ $(document).ready(function () {
         { data: "plan.name", title: "Plan" },
         { data: "product.name", title: "Producto" },
         // { data: "product.format.name", "title": "Formato" },
-        // { data: "wholesale_price", "title": "Precio" },
+        { data: "wholesale_price", title: "Precio al por mayor" },
         // { data: "plan.destiny.name", "title": "Destino" },
         // { data: "plan.ueb.name", "title": "UEB" },
         { data: "quantity", title: "Cantidad" },
-        { data: "cost", title: "Costo" },
         {
           data: null,
           title: "Estado",
