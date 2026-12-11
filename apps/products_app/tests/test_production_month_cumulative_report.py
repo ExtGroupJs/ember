@@ -247,12 +247,14 @@ class TestProductionMonthCumulativeReport:
         assert len(first_ueb_report["classifications"]) == 1
 
         first_classification = first_ueb_report["classifications"][0]
-        assert first_classification["classification_id"] == dataset[
-            "child_classification"
-        ].id
-        assert first_classification["classification_name"] == dataset[
-            "child_classification"
-        ].name
+        assert (
+            first_classification["classification_id"]
+            == dataset["child_classification"].id
+        )
+        assert (
+            first_classification["classification_name"]
+            == dataset["child_classification"].name
+        )
         assert (
             first_classification["classification_hierarchy"]
             == dataset["child_classification"]._str_full_hierarchy()
@@ -279,9 +281,10 @@ class TestProductionMonthCumulativeReport:
         second_ueb_report = response.data["report"][1]
         second_classification = second_ueb_report["classifications"][0]
         assert second_ueb_report["ueb_id"] == dataset["ueb_b"].id
-        assert second_classification["classification_id"] == dataset[
-            "other_classification"
-        ].id
+        assert (
+            second_classification["classification_id"]
+            == dataset["other_classification"].id
+        )
         assert second_classification["monthly_totals"]["marzo"] == 7
         assert second_classification["annual_total"] == 7
         assert second_classification["plan_monthly_totals"]["enero"] == 30
@@ -293,9 +296,7 @@ class TestProductionMonthCumulativeReport:
         dataset = self._build_report_dataset(year=2026)
         self._login(client)
 
-        response = client.get(
-            self._report_url(), {"year": dataset["year"], "month": 2}
-        )
+        response = client.get(self._report_url(), {"year": dataset["year"], "month": 2})
 
         assert response.status_code == status.HTTP_200_OK
         assert response.data["month"] == 2
@@ -337,13 +338,15 @@ class TestProductionMonthCumulativeReport:
         assert len(ueb_report["classifications"]) == 1
 
         classification_report = ueb_report["classifications"][0]
-        assert classification_report["classification_id"] == dataset[
-            "child_classification"
-        ].id
+        assert (
+            classification_report["classification_id"]
+            == dataset["child_classification"].id
+        )
         assert len(classification_report["products"]) == 1
-        assert classification_report["products"][0]["product_id"] == dataset[
-            "product_b"
-        ].id
+        assert (
+            classification_report["products"][0]["product_id"]
+            == dataset["product_b"].id
+        )
         assert classification_report["products"][0]["annual_total"] == 5
         assert classification_report["monthly_totals"] == {"febrero": 5.0}
         assert classification_report["annual_total"] == 5

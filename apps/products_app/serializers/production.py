@@ -14,13 +14,15 @@ from apps.products_app.serializers.plan import PlanReadSerializer
 
 class PlanWithClassificationSerializer(PlanReadSerializer):
     """Plan serializer that includes classification in the name field."""
-    
+
     name = serializers.SerializerMethodField()
-    
+
     def get_name(self, obj):
         classification_name = obj.product_kind.name if obj.product_kind else ""
-        return f"{obj.name} ({classification_name})" if classification_name else obj.name
-    
+        return (
+            f"{obj.name} ({classification_name})" if classification_name else obj.name
+        )
+
     class Meta(PlanReadSerializer.Meta):
         fields = PlanReadSerializer.Meta.fields
 

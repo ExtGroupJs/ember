@@ -72,7 +72,12 @@ FORMATS = [
 
 INDIVIDUAL_PACKAGING = [
     {"name": "Botella PET 355", "capacity": 355, "unit": "ml", "material": "P"},
-    {"name": "Botella retornable 1000", "capacity": 1000, "unit": "ml", "material": "V"},
+    {
+        "name": "Botella retornable 1000",
+        "capacity": 1000,
+        "unit": "ml",
+        "material": "V",
+    },
     {"name": "Lata 355", "capacity": 355, "unit": "ml", "material": "P"},
     {"name": "Garrafón 5000", "capacity": 5000, "unit": "ml", "material": "P"},
 ]
@@ -124,8 +129,18 @@ PLAN_SCALE = {
 
 # estacionalidad mensual (verano pico)
 MONTH_FACTOR = [
-    0.85, 0.90, 0.95, 1.00, 1.10, 1.20,
-    1.30, 1.25, 1.00, 0.95, 0.90, 1.05,
+    0.85,
+    0.90,
+    0.95,
+    1.00,
+    1.10,
+    1.20,
+    1.30,
+    1.25,
+    1.00,
+    0.95,
+    0.90,
+    1.05,
 ]
 
 # precios base por producto: (costo, precio mayorista)
@@ -177,9 +192,7 @@ class Command(BaseCommand):
         )
 
     def _get_or_create(self, model, defaults=None, **kwargs):
-        obj, created = model.objects.get_or_create(
-            defaults=defaults or {}, **kwargs
-        )
+        obj, created = model.objects.get_or_create(defaults=defaults or {}, **kwargs)
         return obj, created
 
     def _seed_measurement_units(self):
@@ -295,9 +308,7 @@ class Command(BaseCommand):
                 ueb__in=self.entities.values(),
                 product_kind__in=self.classifications.values(),
             ).exists():
-                self.stdout.write(
-                    f"  Año {year}: ya sembrado, se omite (use --reset)."
-                )
+                self.stdout.write(f"  Año {year}: ya sembrado, se omite (use --reset).")
                 continue
 
             plans = []
@@ -321,9 +332,7 @@ class Command(BaseCommand):
                     quantities = [
                         max(
                             1,
-                            round(
-                                scale * MONTH_FACTOR[m - 1] * year_factor
-                            ),
+                            round(scale * MONTH_FACTOR[m - 1] * year_factor),
                         )
                         for m in range(1, 13)
                     ]
